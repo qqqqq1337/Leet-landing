@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LEET Agency — Telegram-трафік під ключ</title>
+<meta name="description" content="Залучаємо клієнтів із Telegram. Досліджуємо вашу нішу, тестуємо рекламу, будуємо воронку в боті та звітуємо за кожне розміщення.">
+<meta name="theme-color" content="#020407">
+<link rel="icon" href="./sign.svg">
+<link rel="preload" href="./fonts/intertight-cyrillic.woff2" as="font" crossorigin>
+<link rel="preload" href="./fonts/intertight-latin.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="./fonts/faces.css">
+<link rel="stylesheet" href="./pulse.css">
+<script defer src="./signal.js"></script>
+<script defer src="./pulse.js"></script>
+<script defer src="./form.js"></script>
+<script defer src="./motion.js"></script>
+</head>
+<body id="top">
+<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="symbols">
+ <symbol id="wordmark" viewBox="0 0 128 30">
+  <path fill="currentColor" d="M0 0h10v22h18v8H0zM31 0h30v7H41v4h17v7H41v5h20v7H31zM64 0h30v7H74v4h17v7H74v5h20v7H64zM96 0h32v8h-11v22h-10V8H96z"/>
+ </symbol>
+ <symbol id="plane" viewBox="0 0 24 24"><path fill="currentColor" d="M2.3 10.5c2.8-1.2 16-6.8 18-7.5 1.8-.7 2.5.1 2.2 1.7l-2.9 15c-.3 1.6-1.1 1.9-2.4 1.1L10 15.6c-.9-.65-.8-1.3 0-2L17.6 6.9c.4-.4 0-.7-.5-.4L6.9 12.8c-.7.4-1.1.5-2 .2l-2.7-.8c-1.4-.4-1.3-1.1.1-1.7Z"/></symbol>
+ <symbol id="wave" viewBox="0 0 32 24"><path stroke="currentColor" fill="none" stroke-linecap="round" stroke-width="2.5" d="M2 10v4m5-8v12m5-16v20m5-15v10m5-13v16m5-12v8m4-5v2"/></symbol>
+</svg>
+<a class="skip" href="#offer">До змісту</a>
+<header><div class="frame nav-row">
+  <a class="brand" href="#top" aria-label="LEET Agency — нагору"><svg class="pulse-mark" aria-hidden="true" viewBox="0 0 32 24"><use href="#wave"/></svg><svg aria-hidden="true" viewBox="0 0 128 30"><use href="#wordmark"/></svg><span>AGENCY</span></a>
+  <nav id="menu" aria-label="Головне меню">
+   <a href="#why">Переваги</a><a href="#services">Що робимо</a><a href="#niches">Напрямки</a><a href="#cases">Кейси</a><a href="#process">Процес</a><a href="#faq">FAQ</a>
+  </nav>
+  <div class="actions">
+   <a href="#apply" class="button small"><span>Записатись на консультацію</span><span>Консультація</span></a>
+   <button type="button" class="menu-toggle" aria-controls="menu" aria-expanded="false" aria-label="Відкрити меню"><i></i><i></i></button>
+  </div>
+</div></header>
+<main>
+  <section class="hero" aria-labelledby="offer">
+   <div class="art" aria-hidden="true"><canvas id="signal"></canvas></div>
+   <div class="frame hero-copy">
+    <div class="status" role="img" aria-label="Реклама в Telegram під ключ"><svg aria-hidden="true"><use href="#plane"/></svg><span aria-hidden="true" id="type">Реклама в Telegram під ключ</span></div>
+    <h1 id="offer">Потенційний клієнт <br>у ваш бізнес <em>від $0.9</em></h1>
+    <p>Закуповуємо рекламу в Telegram-каналах і будуємо воронку. Аналітика, креативи, бот і звіт. Один підрядник замість п’яти.</p>
+    <div class="hero-actions"><a href="#apply" class="button primary">Записатись на консультацію</a><a class="button" href="#cases">Дивитись кейси</a></div>
+    <p class="bonus">Після консультації — безкоштовний тестовий закуп.<br>Ви оплачуєте лише розміщення реклами.</p>
+   </div>
+   <div class="frame controls">
+    <a class="scroll" href="#audit" aria-label="Перейти до безкоштовного аудиту"><i></i>Далі</a>
+    <button type="button" id="pause" aria-label="Зупинити анімацію" aria-pressed="false" hidden><svg viewBox="0 0 24 24"><path class="pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/><path class="play" d="M6 4 20 12 6 20Z"/></svg></button>
+   </div>
+  </section>
+  <section class="block audit" id="audit">
+   <div class="frame split">
+    <div class="copy">
+      <h2>Безкоштовний аудит вашої ніші</h2>
+      <p>Дізнайтеся, де в Telegram є ваша аудиторія і скільки може коштувати залучення потенційного клієнта.</p>
+    </div>
+    <div>
+      <dl class="results pairs"><div><dt>Розбір ніші</dt><dd>Конкуренти, аудиторія та канали для розміщення реклами.</dd></div>
+<div><dt>Оцінка ціни</dt><dd>Орієнтовна вартість залучення потенційного клієнта.</dd></div>
+<div><dt>Рекомендації</dt><dd>З чого почати та на що не варто витрачати бюджет.</dd></div></dl>
+      <a href="#apply" data-audit class="button white">Отримати аудит</a>
+    </div>
+   </div>
+  </section>
+  <section class="frame block" id="why">
+   <h2>Чому варто працювати з LEET</h2>
+   <dl class="reasons"><div><dt>Досвід з 2021 року</dt><dd>П’ять років працюємо з Telegram. Знаємо, що дає результат у кожній ніші, а що лише витрачає бюджет.</dd></div>
+<div><dt>$700K+ рекламного бюджету</dt><dd>Завдяки обсягу закупівель маємо точні дані про канали й кращі умови розміщення.</dd></div>
+<div><dt>Бюджет під вашим контролем</dt><dd>Ви оплачуєте рекламу напряму власникам каналів. Гроші залишаються у вас.</dd></div>
+<div><dt>Власна команда</dt><dd>Баєри, аналітики, розробники ботів і креативники працюють разом над вашою кампанією.</dd></div>
+<div><dt>Прозора звітність</dt><dd>Бачите, які канали спрацювали, скільки коштує результат і що варто масштабувати.</dd></div>
+<div><dt>Персональний менеджер</dt><dd>Від старту кампанії до звіту всі питання вирішуєте з однією людиною.</dd></div></dl>
+  </section>
+  <section class="frame numbers digits" aria-labelledby="facts">
+   <h2 class="mono" id="facts">LEET у цифрах</h2>
+   <dl><div><dt>$700K+</dt><dd>реалізованого рекламного бюджету</dd></div>
+<div><dt>5 років</dt><dd>на ринку, з 2021 року</dd></div>
+<div><dt>7</dt><dd>напрямків, у яких працюємо</dd></div>
+<div><dt>від $0.9</dt><dd>за потенційного клієнта у ваш бізнес</dd></div></dl>
+  </section>
+  <section class="block frame split" id="services">
+   <div class="copy">
+    <h2>Повна система залучення клієнтів із Telegram</h2>
+    <p>Від аналізу ніші до готової воронки. Все в одній команді.</p>
+   </div>
+   <div class="folds"><details open><summary>Аналіз ніші та конкурентів</summary><p>Розбираємо ринок, воронки та рекламні стратегії конкурентів.</p></details>
+      <details><summary>Пошук цільової аудиторії</summary><p>Знаходимо канали, які читає саме ваш клієнт, і перевіряємо якість аудиторії.</p></details>
+      <details><summary>Креативи та їх тестування</summary><p>Створюємо рекламні дописи й тестуємо різні варіанти, доки не знайдемо той, що приносить заявки.</p></details>
+      <details><summary>Привітальний бот</summary><p>Бот зустрічає нових підписників у каналі й одразу пропонує наступний крок.</p></details>
+      <details><summary>Воронка для бота</summary><p>Проєктуємо шлях від першого знайомства з продуктом до заявки.</p></details>
+      <details><summary>Закупівля трафіку під ключ</summary><p>Розміщуємо рекламу, контролюємо результат і збільшуємо обсяг закупівель там, де це працює.</p></details>
+      <details><summary>Звітність і рекомендації</summary><p>Надаємо повний звіт за кожним етапом та план дій на наступний період.</p></details>
+    </div>
+  </section>
+  <section class="why-tg block">
+   <div class="frame">
+    <h2>Чому реклама в Telegram працює</h2>
+    <dl class="tg-list pairs"><div><dt>Від $0.9 за контакт</dt><dd>Одна з найнижчих цін залучення потенційного клієнта серед рекламних джерел.</dd></div>
+<div><dt>Тест за 24 години</dt><dd>Запускаємо перевірку й отримуємо перші результати вже за добу.</dd></div>
+<div><dt>Зацікавлена аудиторія</dt><dd>Вашу рекламу побачать саме там, де вже читають про вашу тему.</dd></div>
+<div><dt>Прямий контакт</dt><dd>Дописи потрапляють у стрічку каналу без алгоритмічного відбору.</dd></div></dl>
+    <a href="#apply" class="button primary">Записатись на консультацію</a>
+   </div>
+  </section>
+  <section class="block frame" id="niches">
+   <h2 class="mono">З якими напрямками ми працюємо</h2>
+   <div class="niche-list" data-reveal><a href="#apply">Інвестиції та трейдинг</a>
+<a href="#apply">Криптовалюта</a>
+<a href="#apply">Особистий блог</a>
+<a href="#apply">Економіка</a>
+<a href="#apply">Регіональні канали</a>
+<a href="#apply">Афіші</a>
+<a href="#apply">Інфобізнес</a></div>
+   <p>Вашого напрямку немає у списку? <a href="#apply" class="line-link" data-audit>Напишіть нам, оцінимо його безкоштовно.</a></p>
+  </section>
+  <section class="block cases" id="cases">
+   <div class="frame">
+    <h2>З ким ми працювали</h2>
+    <div class="case-grid">
+     <article>
+      <div class="intro"><h3>@brokentrading</h3><p>Криптовалюта й трейдинг. Канал із продуктовою воронкою.</p></div>
+      <div class="score"><b>140%</b> ROI</div>
+      <h4>Вартість залучення в межах KPI</h4>
+      <p>Проаналізували нішу, знайшли канали з потрібною аудиторією та налаштували воронку до продукту. Кампанія вийшла на прибуток.</p>
+     </article>
+     <article>
+      <div class="intro"><h3>ANDRIIETSKYI | Forex &amp; Trading</h3><p>Форекс. Реферальна модель без власного продукту.</p></div>
+      <div class="score"><b>171%</b> ROI за 3 місяці</div>
+      <h4>Окупність за перший місяць</h4>
+      <p>Дорогий трафік з Instagram замінили закупівлею в Telegram. Завдяки реферальній програмі проєкт окупився за перший місяць.</p>
+     </article>
+    </div>
+   </div>
+  </section>
+  <section id="process" class="frame block split process">
+   <div class="copy"><h2>Як відбувається робота</h2>
+    <canvas class="process-visual" width="880" height="480" aria-hidden="true"></canvas>
+   </div>
+   <ol>
+      <li><h3>Консультація</h3><p>Знайомимося з вашим проєктом, обговорюємо цілі й поточну ситуацію.</p></li>
+      <li><h3>Аналіз ніші та стратегія</h3><p>Вивчаємо ринок, конкурентів і аудиторію, складаємо план просування.</p></li>
+      <li><h3>Безкоштовний тестовий закуп</h3><p>Перевіряємо канали й креативи. За 24 години бачимо перші цифри.</p></li>
+      <li><h3>Бот-воронка</h3><p>Бот веде людину за заданим сценарієм до заявки або покупки.</p></li>
+      <li><h3>Повний закуп</h3><p>Збільшуємо обсяг розміщень у каналах, де тест дав найкращі результати.</p></li>
+      <li><h3>Звіт і масштабування</h3><p>Підсумовуємо цифри й визначаємо наступні кроки для зростання.</p></li>
+    </ol>
+  </section>
+  <aside class="banner">
+   <div class="frame">
+    <div><h2>Не впевнені, з чого почати?</h2><p>На консультації розберемо ваш напрямок і підберемо рішення.</p></div>
+    <a href="#apply" class="button white">Записатись на консультацію</a>
+   </div>
+  </aside>
+  <section class="frame block split" id="faq">
+   <h2>Часті запитання</h2>
+   <div class="folds"><details><summary>Що таке безкоштовний тестовий закуп?</summary><p>Це перший запуск реклами після консультації. Ви оплачуєте лише саму рекламу. Наша робота на тесті безкоштовна.</p></details>
+<details><summary>Мені потрібно передавати гроші вам?</summary><p>Ні. Складаємо список каналів із реквізитами, а ви оплачуєте рекламу напряму. Кошти завжди під вашим контролем.</p></details>
+<details><summary>Скільки триває тест?</summary><p>Тест можна провести за 24 години й отримати перший результат. За ним вирішуємо, що масштабувати.</p></details>
+<details><summary>Чому Telegram, а не Instagram?</summary><p>В Instagram алгоритми можуть зменшувати покази. У Telegram люди отримують дописи каналів, на які підписалися. Боти допомагають відповісти на запитання і зібрати заявки.</p></details>
+<details><summary>Що, якщо моя ніша не підходить?</summary><p>Скажемо про це одразу, ще на консультації. Беремо в роботу лише ті проєкти, де бачимо перспективу результату. Для цього й потрібен аудит ніші.</p></details>
+<details><summary>Як ви звітуєте?</summary><p>Ви отримуєте звіти за кожним етапом. Показуємо, які канали спрацювали, скільки коштує результат і що робити далі. З вами на зв’язку персональний менеджер.</p></details></div>
+  </section>
+  <section class="block apply" id="apply">
+   <div class="frame split">
+    <div class="copy">
+     <h2 data-form-title>Запишіться на консультацію і заберіть бонус</h2>
+     <p data-apply-copy>Розберемо вашу нішу, відповімо на запитання й запустимо тест.</p>
+     <p class="offer"><b>Безкоштовний тестовий закуп трафіку.</b> Ви оплачуєте лише рекламу. Наша робота на тесті безкоштовна.</p>
+    </div>
+    <form id="leadForm" method="post" action="/api/lead">
+        <label>Ім’я<input name="name" required autocomplete="given-name" placeholder="Ваше ім’я" maxlength="80"></label>
+        <label>Telegram<input name="telegram" required autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="@username" maxlength="64"></label>
+        <div class="field"><label for="niche">Ніша</label><span class="choose"><select name="niche" id="niche" required>
+          <option value="" selected disabled>Виберіть напрямок</option>
+          <option>Інвестиції та трейдинг</option><option>Криптовалюта</option><option>Особистий блог</option><option>Економіка</option><option>Регіональні канали</option><option>Афіші</option><option>Інфобізнес</option><option>Інше</option>
+        </select></span></div>
+        <label>Посилання на канал <span class="optional">(необов’язково)</span><input name="link" type="text" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="180" placeholder="t.me/channel"></label>
+        <button type="submit" class="button primary">Записатись на консультацію</button>
+        <p role="status" data-status></p>
+        <noscript>Для надсилання форми увімкніть JavaScript або <a href="https://t.me/Max_LEET">напишіть нам у Telegram</a>.</noscript>
+        <p class="note">Надішлемо заявку команді LEET. Зв’яжемося з вами в Telegram.</p>
+      </form>
+   </div>
+  </section>
+  <section class="frame block split contact" id="contact">
+   <h2>Напишіть нам напряму</h2>
+   <div class="social">
+    <a href="https://t.me/Max_LEET" rel="noopener noreferrer" target="_blank"><span>Telegram</span> @Max_LEET</a>
+    <a href="https://www.instagram.com/maxx.leet/" rel="noopener noreferrer" target="_blank"><span>Instagram</span> maxx.leet</a>
+   </div>
+  </section>
+</main>
+<footer class="frame">
+ <a class="brand" href="#top" aria-label="LEET Agency — нагору"><svg class="pulse-mark" aria-hidden="true" viewBox="0 0 32 24"><use href="#wave"/></svg><svg aria-hidden="true" viewBox="0 0 128 30"><use href="#wordmark"/></svg><span>AGENCY</span></a>
+ <span>Telegram-трафік під ключ</span><span>З 2021 року · $700K+ реалізованого бюджету</span>
+</footer>
+</body>
+</html>
