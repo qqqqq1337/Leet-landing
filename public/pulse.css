@@ -315,3 +315,10 @@ footer .brand { color:var(--ink) }
   form input,form select { font-size:1rem }
   footer { font-size:.865rem }
 }
+
+/* Keep the Telegram hand-off readable on phones, even with large text. */
+[data-status] a {
+  display:block; width:fit-content; margin-top:12px; padding-block:6px;
+  color:#7ad0ff; font-weight:580; text-decoration:underline; text-underline-offset:4px;
+}
+[data-status][data-state=draft] { color:var(--ink) }
