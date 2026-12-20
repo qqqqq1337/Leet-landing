@@ -31,7 +31,7 @@ header { position:sticky;top:0;z-index:8;background:var(--black) }
 .nav-row,.actions,nav,.brand,.hero-actions,.button,.status,.controls,.scroll { display:flex;align-items:center }
 .nav-row { height:var(--nav-height);justify-content:space-between;gap:22px;border-bottom:1px solid #242a32 }
 .brand { gap:9px;font-size:.77rem;font-weight:650;letter-spacing:.015em;flex-shrink:0 }
-.brand svg { display:block;width:101px }
+.brand svg { display:block;width:125px;stroke-width:1.45 }
 .brand span { line-height:1;margin-top:8px }
 nav { gap:clamp(1.3rem,2.55vw,2.8rem);font-size:.975rem;font-weight:490;color:#c3cbd5;letter-spacing:-.01em }
 nav a { white-space:nowrap;transition:color .22s }
@@ -82,7 +82,7 @@ nav a:hover,nav a[aria-current] { color:var(--blue) }
 .scroll i::before { content:"";position:absolute;left:50%;top:4px;width:2px;height:5px;margin-left:-1px;background:currentColor;border-radius:3px }
 @media (max-width:1100px) {
   :root { --nav-height:76px }
-  .brand svg { width:86px }
+  .brand svg { width:107px;stroke-width:1.6 }
   nav { gap:1.6vw;font-size:.91rem }
   .button.small { padding:11px 15px;font-size:.89rem }
 }
@@ -115,7 +115,7 @@ nav a:hover,nav a[aria-current] { color:var(--blue) }
 @media (max-width:540px) {
   .nav-row { gap:10px }
   .brand { gap:6px;font-size:.63rem }
-  .brand svg { width:75px }
+  .brand svg { width:86px;stroke-width:1.8 }
   .brand span { margin-top:5px }
   .small span:first-child { display:none }
   .small span+span { display:inline }
@@ -139,7 +139,6 @@ nav a:hover,nav a[aria-current] { color:var(--blue) }
 @media (max-width:360px) { .brand span { display:none } }
 @media (prefers-reduced-motion:reduce) { * { animation:none!important;transition:none!important } .status span::after { display:none } }
 
-.brand .pulse-mark { color:var(--blue);width:34px;margin-right:2px }
 .status span { width:calc(27ch + 2.3em);text-align:left;white-space:nowrap }
 .stopped .status span::after { animation:none }
 @media (prefers-reduced-motion:no-preference) {
@@ -150,8 +149,6 @@ nav a:hover,nav a[aria-current] { color:var(--blue) }
   .hero-copy>.bonus { animation-delay:.23s }
   @keyframes emerge { from { opacity:.32;translate:0 15px } to { opacity:1;translate:0 0 } }
 }
-@media(max-width:1100px){ .brand .pulse-mark { width:27px } }
-@media(max-width:540px){ .brand .pulse-mark { width:24px } .brand svg:not(.pulse-mark) { width:67px } }
 @media(max-width:374px){ .brand span { display:none } }
 @media(max-height:740px) and (max-width:720px) {
   .scroll { display:none }
