@@ -33,6 +33,61 @@ header { position:sticky;top:0;z-index:8;background:var(--black) }
 .brand { gap:9px;font-size:.77rem;font-weight:650;letter-spacing:.015em;flex-shrink:0 }
 .brand svg { display:block;width:125px;stroke-width:1.45 }
 .brand span { line-height:1;margin-top:8px }
+/* Only the LEET artwork breaks into scan lines. The link and AGENCY stay still. */
+.brand .slice { display:none }
+@media (prefers-reduced-motion:no-preference) {
+  @supports (clip-path:polygon(0 0,100% 0,0 100%)) {
+    .train-scroll .brand svg {
+      overflow:visible;
+      animation:leet-tear 3.2s step-end infinite, leet-fringe 3.2s step-end infinite;
+      filter:drop-shadow(calc(-1 * var(--split)) 0 #d6c62980) drop-shadow(var(--split) 0 #4845ffad);
+    }
+    .train-scroll .brand svg > use { translate:var(--drift,0 0) }
+    .train-scroll .brand svg > use:first-child { clip-path:var(--intact) }
+    .train-scroll .brand .slice { display:inline;pointer-events:none }
+    .brand .slice.top { clip-path:var(--upper);transform:var(--upper-shift) }
+    .brand .slice.bottom { clip-path:var(--lower);transform:var(--lower-shift) }
+  }
+}
+/* Cuts at 0.48, 1.76, 2.05 and 2.62 seconds in the supplied recording. */
+@keyframes leet-tear {
+  0%,18.75%,56%,65.5%,83.5%,100% {
+    --intact:none;
+    --upper:inset(50%); --upper-shift:none;
+    --lower:inset(50%); --lower-shift:none;
+  }
+  15% {
+    --intact:polygon(0 15%,100% 15%,100% 61%,0 61%,0 87%,100% 87%,100% 100%,0 100%);
+    --upper:inset(18% 68% 77% 0); --upper-shift:translate(-6%,-8%);
+    --lower:inset(98% 0 0 91%); --lower-shift:translate(8%,10%);
+  }
+  55% {
+    --intact:polygon(0 18%,52% 18%,52% 0,100% 0,100% 100%,52% 100%,52% 89%,0 89%);
+    --upper:inset(0 49% 85% 10%); --upper-shift:translate(-7%,4%);
+    --lower:inset(86% 62% 0 0); --lower-shift:translate(9%,8%);
+  }
+  64% {
+    --intact:polygon(0 6%,100% 6%,100% 65%,0 65%,0 97%,100% 97%,100% 100%,0 100%);
+    --upper:inset(28% 0 56% 0); --upper-shift:translate(-12%,-38%);
+    --lower:inset(69% 0 4% 0); --lower-shift:translate(-2.5%,-4%);
+  }
+  82% {
+    --intact:polygon(0 0,100% 0,100% 88%,0 88%,0 69%,32% 69%,32% 50%,0 50%);
+    --upper:inset(41% 61% 46% 0); --upper-shift:translate(-8%,9%);
+    --lower:inset(84% 0 14% 0); --lower-shift:translate(-2%,4%);
+  }
+}
+@keyframes leet-fringe {
+  0%,10%,32%,47%,62%,72%,100% { --split:.058em }
+  4%,26%,41%,65%,86% { --split:.028em }
+  13%,36%,51%,76%,94% { --split:.084em }
+  55%,59% { --split:.112em }
+  57% { --split:.14em }
+  0%,10%,17%,32%,42%,49%,62%,72%,81%,100% { --drift:0 0 }
+  8%,26%,45%,65% { --drift:-.32% -.7% }
+  14%,38%,55%,76% { --drift:.34% -.9% }
+  57% { --drift:.56% -.5% }
+}
 nav { gap:clamp(1.3rem,2.55vw,2.8rem);font-size:.975rem;font-weight:490;color:#c3cbd5;letter-spacing:-.01em }
 nav a { white-space:nowrap;transition:color .22s }
 nav a:hover,nav a[aria-current] { color:var(--blue) }
