@@ -32,21 +32,77 @@
   },{rootMargin:'-20% 0px -62% 0px'});
   anchors.forEach(a => observed.observe(document.querySelector(a.hash)));
 
-  const niche = document.querySelector('#niche');
-  document.querySelectorAll('.niche-list a').forEach(link => {
-    link.addEventListener('click',() => {
-      niche.value=link.textContent;
-      niche.dispatchEvent(new Event('change',{bubbles:true}));
-      niche.dispatchEvent(new Event('input',{bubbles:true}));
-    });
-  });
+  const form = document.getElementById('leadForm');
+  const home = form.parentElement;
+  const dialog = document.getElementById('lead-dialog');
+  const body = dialog.querySelector('.dialog-body');
+  const done = dialog.querySelector('.dialog-done');
+  const title = dialog.querySelector('#dialog-title');
+  const intro = dialog.querySelector('.dialog-intro');
+  const root = document.documentElement;
   const note = document.querySelector('[data-apply-copy]');
   const initialCopy = note.textContent;
+  const canOpen = typeof dialog.showModal === 'function';
+  let opener;
+
+  if (canOpen) {
+    for (const link of document.querySelectorAll('a[href="#apply"]')) {
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.setAttribute('aria-controls', dialog.id);
+    }
+    form.addEventListener('lead-sent', () => {
+      if (!dialog.open) return;
+      title.textContent = 'Дякуємо!';
+      intro.hidden = true;
+      body.scrollTop = 0;
+      done.focus({preventScroll:true});
+    });
+    let backdropPress = false;
+    dialog.addEventListener('pointerdown', e => { backdropPress = e.target === dialog; });
+    dialog.addEventListener('click', e => {
+      if (backdropPress && e.target === dialog) dialog.close();
+    });
+    dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
+    done.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => {
+      if (dialog.open) return;
+      home.append(form);
+      home.style.minHeight = '';
+      root.classList.remove('lead-open');
+      root.style.removeProperty('--scrollbar-width');
+      opener?.focus({preventScroll:true});
+    });
+  }
+
   document.addEventListener('click', e => {
     const link = e.target.closest('a[href="#apply"]');
-    if (!link || document.querySelector('#leadForm[aria-busy]')) return;
-    note.textContent = link.hasAttribute('data-audit') ?
-       'Оцінимо вашу аудиторію, рекламні канали та очікувану вартість залучення клієнта.' : initialCopy;
+    if (!link || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (canOpen) e.preventDefault();
+    if (!form.hasAttribute('aria-busy')) {
+      const audit = link.hasAttribute('data-audit');
+      note.textContent = audit ?
+        'Оцінимо вашу аудиторію, рекламні канали та очікувану вартість залучення клієнта.' : initialCopy;
+      if (link.closest('.niche-list')) {
+        const niche = form.elements.niche;
+        niche.value = link.textContent.trim();
+        niche.dispatchEvent(new Event('change', {bubbles:true}));
+        niche.dispatchEvent(new Event('input', {bubbles:true}));
+      }
+      title.textContent = audit ? 'Безкоштовний аудит ніші' : document.querySelector('[data-form-title]').textContent;
+      intro.hidden = false;
+      intro.querySelector('strong').hidden = audit;
+      intro.querySelector('p').textContent = audit ? note.textContent : 'Ви оплачуєте лише розміщення реклами.';
+    }
+    if (!canOpen || dialog.open) return;
+    opener = link;
+    // Keep the same form, its draft and its validation when moving it into the top layer.
+    home.style.minHeight = home.offsetHeight + 'px';
+    body.insertBefore(form, done);
+    root.style.setProperty('--scrollbar-width', (innerWidth - root.clientWidth) + 'px');
+    root.classList.add('lead-open');
+    dialog.showModal();
+    body.scrollTop = 0;
+    if (matchMedia('(pointer:fine)').matches) form.elements.name.focus({preventScroll:true});
   });
 
   // Six stage illustrations are sampled as point clouds only when the process

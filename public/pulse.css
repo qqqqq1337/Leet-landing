@@ -404,3 +404,64 @@ footer .brand { color:var(--ink) }
     }
   }
 }
+
+/* The in-page form remains available at #apply without scripting. */
+html.lead-open { overflow:hidden;overscroll-behavior:none;scroll-behavior:auto;padding-right:var(--scrollbar-width,0px) }
+#lead-dialog:not([open]) { display:none }
+#lead-dialog {
+  --pad:clamp(20px,5vw,34px);
+  width:min(492px,100% - 24px);max-width:none;max-height:none;
+  margin:auto;padding:0;overflow:hidden;
+  background:#08111c;color:var(--ink);border:1px solid #304053;border-radius:22px;
+  box-shadow:0 24px 100px #0009;
+}
+#lead-dialog::backdrop { background:rgba(0,4,9,.77);backdrop-filter:blur(5px) }
+.dialog-panel { display:flex;flex-direction:column;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px) }
+.dialog-head { display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:var(--pad) var(--pad) 0 }
+.dialog-head h2 { font-size:clamp(1.68rem,6vw,2.25rem);line-height:1.06;max-width:13em }
+.dialog-close {
+  display:grid;place-items:center;flex:none;width:44px;height:44px;
+  margin:-9px -10px 0 0;color:#c0cfdf;border-radius:50%;transition:background .18s,color .18s;
+}
+.dialog-close svg { width:24px;height:24px }
+.dialog-close:hover { color:white;background:#ffffff10 }
+.dialog-close:focus-visible { outline-offset:-3px }
+.dialog-body { overflow:auto;overscroll-behavior:contain;padding:18px var(--pad) var(--pad) }
+.dialog-intro { margin-bottom:22px }
+.dialog-intro strong { display:flex;text-wrap:balance;gap:9px;align-items:center;font-size:1.1rem;font-weight:600;color:#73c9ff;line-height:1.24;letter-spacing:-.01em }
+.dialog-intro svg { flex:none;width:22px;height:22px }
+.dialog-intro p { margin-top:6px;text-wrap:balance;font-size:1rem;color:#becadb;line-height:1.4 }
+.dialog-intro strong[hidden]+p { margin-top:0 }
+.dialog-body form { gap:16px }
+.dialog-body label { font-size:.96rem }
+.dialog-body :is(input,select) { min-height:50px;margin-top:6px;padding-block:11px;font-size:1rem }
+.dialog-body .button { width:100%;min-height:52px;padding:13px 14px }
+.dialog-body .note { font-size:.9rem;line-height:1.4;margin:0;text-align:center;text-wrap:balance }
+.dialog-body [data-status] { line-height:1.4 }
+.dialog-body .dialog-done { display:none }
+.dialog-body form[data-state=success] > :not([data-status]) { display:none }
+.dialog-body form[data-state=success] + .dialog-done { display:flex;margin-top:22px }
+.dialog-body [data-state=success] [data-status] { font-size:1.1rem }
+@media (max-width:480px), (max-height:690px) {
+  #lead-dialog { --pad:20px;border-radius:18px }
+  .dialog-panel { max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px) }
+  .dialog-body { padding-top:14px }
+  .dialog-head h2 { font-size:clamp(1.5rem,7.5vw,1.9rem) }
+  .dialog-intro { margin-bottom:16px }
+  .dialog-intro strong { font-size:1rem }
+  .dialog-intro p { font-size:.94rem }
+  .dialog-body form { gap:12px }
+  .dialog-body :is(input,select) { min-height:46px;margin-top:4px;padding-block:9px }
+}
+@media (max-width:360px) and (max-height:610px) {
+  #lead-dialog { --pad:16px }
+  .dialog-body form { gap:9px }
+  .dialog-intro { margin-bottom:11px }
+  .dialog-body { padding-top:10px }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .train-scroll #lead-dialog[open] { animation:popup-in .2s cubic-bezier(.2,.8,.3,1) }
+  .train-scroll #lead-dialog[open]::backdrop { animation:dim-in .18s ease-out }
+  @keyframes popup-in { from { opacity:0;transform:translateY(10px) scale(.985) } }
+  @keyframes dim-in { from { opacity:0 } }
+}

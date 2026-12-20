@@ -12,8 +12,8 @@
 <link rel="stylesheet" href="./fonts/faces.css">
 <link rel="stylesheet" href="./pulse.css">
 <script defer src="./signal.js"></script>
-<script defer src="./pulse.js"></script>
 <script defer src="./form.js"></script>
+<script defer src="./pulse.js"></script>
 <script defer src="./motion.js"></script>
 </head>
 <body id="top">
@@ -215,6 +215,23 @@
    </div>
   </section>
 </main>
+<dialog id="lead-dialog" aria-labelledby="dialog-title">
+ <div class="dialog-panel">
+  <div class="dialog-head">
+   <h2 id="dialog-title"></h2>
+   <button class="dialog-close" type="button" aria-label="Закрити вікно" autofocus>
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg>
+   </button>
+  </div>
+  <div class="dialog-body">
+   <div class="dialog-intro">
+    <strong><svg aria-hidden="true"><use href="#gift"/></svg>Безкоштовний тестовий закуп трафіку</strong>
+    <p></p>
+   </div>
+   <button type="button" class="dialog-done button primary">Готово</button>
+  </div>
+ </div>
+</dialog>
 <footer class="frame">
  <a class="brand" href="#top" aria-label="LEET Agency — нагору"><svg aria-hidden="true" viewBox="0 0 156 30">
    <use href="#wordmark"/>
