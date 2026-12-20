@@ -322,3 +322,25 @@ footer .brand { color:var(--ink) }
   color:#7ad0ff; font-weight:580; text-decoration:underline; text-underline-offset:4px;
 }
 [data-status][data-state=draft] { color:var(--ink) }
+
+/* Each carriage travels a little further than the previous one. The browser
+   scrubs the movement in both directions and releases it before reading height. */
+@media (prefers-reduced-motion:no-preference) {
+  @supports (animation-timeline:view()) and (animation-range:cover 0% cover 24%) {
+    .train-scroll [data-car] {
+      --lift:clamp(18px,4svh,44px);
+      --end:19%;
+      animation:train-arrive auto cubic-bezier(.2,.62,.38,1) both;
+      animation-timeline:view(block);
+      animation-range:cover 0% cover var(--end);
+    }
+    .train-scroll [data-car="1"] { --lift:clamp(24px,5svh,54px); --end:22% }
+    .train-scroll [data-car="2"] { --lift:clamp(30px,6svh,64px); --end:25% }
+    .train-scroll [data-car="3"] { --lift:clamp(36px,7svh,74px); --end:28% }
+    .train-scroll [data-car]:focus-within { animation:none }
+    @keyframes train-arrive {
+      from { transform:translateY(var(--lift)); opacity:.36 }
+      to { transform:translateY(0); opacity:1 }
+    }
+  }
+}
