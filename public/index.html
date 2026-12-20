@@ -18,6 +18,12 @@
 </head>
 <body id="top">
 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="symbols">
+ <symbol id="gift" viewBox="0 0 24 24">
+  <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+   <rect x="2" y="8" width="20" height="4.5" rx="1.2"/>
+   <path d="M4 12.5V20a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 20v-7.5M12 8v13.5M12 8C9.9 1.2 5 1.1 5 4.9 5 7 7 8 12 8Zm0 0c2.1-6.8 7-6.9 7-3.1C19 7 17 8 12 8Z"/>
+  </g>
+ </symbol>
  <symbol id="wordmark" viewBox="0 0 128 30">
   <path fill="currentColor" d="M0 0h10v22h18v8H0zM31 0h30v7H41v4h17v7H41v5h20v7H31zM64 0h30v7H74v4h17v7H74v5h20v7H64zM96 0h32v8h-11v22h-10V8H96z"/>
  </symbol>
@@ -40,10 +46,13 @@
    <div class="art" aria-hidden="true"><canvas id="signal"></canvas></div>
    <div class="frame hero-copy">
     <div class="status" role="img" aria-label="Реклама в Telegram під ключ"><svg aria-hidden="true"><use href="#plane"/></svg><span aria-hidden="true" id="type">Реклама в Telegram під ключ</span></div>
-    <h1 id="offer">Потенційний клієнт <br>у ваш бізнес <em>від $0.9</em></h1>
+    <h1 id="offer">Клієнти для вашого <br>бізнесу <em>від $0.9</em></h1>
     <p>Закуповуємо рекламу в Telegram-каналах і будуємо воронку. Аналітика, креативи, бот і звіт. Один підрядник замість п’яти.</p>
     <div class="hero-actions"><a href="#apply" class="button primary">Записатись на консультацію</a><a class="button" href="#cases">Дивитись кейси</a></div>
-    <p class="bonus">Після консультації — безкоштовний тестовий закуп.<br>Ви оплачуєте лише розміщення реклами.</p>
+    <div class="bonus">
+     <strong><svg aria-hidden="true"><use href="#gift"/></svg>Безкоштовний тестовий закуп трафіку</strong>
+     Ви оплачуєте лише розміщення реклами.
+    </div>
    </div>
    <div class="frame controls">
     <a class="scroll" href="#audit" aria-label="Перейти до безкоштовного аудиту"><i></i>Далі</a>
@@ -165,9 +174,14 @@
   <section class="block apply" id="apply">
    <div class="frame split">
     <div class="copy">
-     <h2 data-form-title>Запишіться на консультацію і заберіть бонус</h2>
-     <p data-apply-copy>Розберемо вашу нішу, відповімо на запитання й запустимо тест.</p>
-     <p class="offer"><b>Безкоштовний тестовий закуп трафіку.</b> Ви оплачуєте лише рекламу. Наша робота на тесті безкоштовна.</p>
+     <h2 data-form-title>Запишіться на консультацію</h2>
+     <p data-apply-copy>Розберемо вашу нішу й підберемо канали для реклами.</p>
+     <div class="offer">
+      <svg aria-hidden="true"><use href="#gift"/></svg>
+      <div><strong>Безкоштовний тестовий закуп трафіку</strong>
+       <p>Після консультації запустимо тест. Ви платите лише за розміщення реклами.</p>
+      </div>
+     </div>
     </div>
     <form id="leadForm" method="post" action="/api/lead">
         <label>Ім’я<input name="name" required autocomplete="given-name" placeholder="Ваше ім’я" maxlength="80"></label>
@@ -176,7 +190,6 @@
           <option value="" selected disabled>Виберіть напрямок</option>
           <option>Інвестиції та трейдинг</option><option>Криптовалюта</option><option>Особистий блог</option><option>Економіка</option><option>Регіональні канали</option><option>Афіші</option><option>Інфобізнес</option><option>Інше</option>
         </select></span></div>
-        <label>Посилання на канал <span class="optional">(необов’язково)</span><input name="link" type="text" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="180" placeholder="t.me/channel"></label>
         <button type="submit" class="button primary">Записатись на консультацію</button>
         <p role="status" data-status></p>
         <noscript>Для надсилання форми увімкніть JavaScript або <a href="https://t.me/Max_LEET">напишіть нам у Telegram</a>.</noscript>

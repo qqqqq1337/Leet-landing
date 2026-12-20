@@ -61,8 +61,7 @@
   form.addEventListener('focusin',checkDelivery);
   function draft(payload, uncertain){
     const message=[payload.intent==='audit'?'Вітаю! Хочу замовити аудит ніші.':'Вітаю! Хочу записатись на консультацію.',
-      'Ім’я: '+payload.name,'Telegram: '+payload.telegram,'Ніша: '+payload.niche,
-      payload.link?'Канал: '+payload.link:''].filter(Boolean).join('\n');
+      'Ім’я: '+payload.name,'Telegram: '+payload.telegram,'Ніша: '+payload.niche].join('\n');
     const contact=document.createElement('a');
     contact.href='https://t.me/Max_LEET?text='+encodeURIComponent(message);
     contact.textContent='Відкрити повідомлення в Telegram ↗';
@@ -95,13 +94,12 @@
     const check=(field,text)=>{
       field.setAttribute('aria-invalid','true');field.focus();status(text,'error');
     };
-    const name=data.name.trim(),telegram=data.telegram.trim(),link=data.link?.trim()||'';
+    const name=data.name.trim(),telegram=data.telegram.trim();
     if(!name)return check(fields.name,'Вкажіть, як до вас звертатись.');
     if(!/^(?:(?:https?:\/\/)?t\.me\/|@)?[a-z][a-z0-9_]{3,31}\/?$/i.test(telegram))return check(fields.telegram,'Вкажіть ім’я користувача Telegram, наприклад @username або t.me/username.');
     if(!data.niche?.trim())return check(niche,'Виберіть або вкажіть свою нішу.');
     if(extra && !extra.disabled && !extra.value.trim())return check(extra,'Вкажіть вашу нішу.');
-    if(link&&!/^(?:(?:https?:\/\/)?t\.me\/|@)[a-z0-9_+\-]{3,120}\/?$/i.test(link))return check(fields.link,'Перевірте посилання на канал. Наприклад, t.me/channel.');
-    const payload={name,telegram,niche:data.nicheDetail?.trim()||data.niche.trim(),link,intent:audit?'audit':'consult',website:data.website};
+    const payload={name,telegram,niche:data.nicheDetail?.trim()||data.niche.trim(),intent:audit?'audit':'consult',website:data.website};
     busy=true;btn.disabled=true;btn.textContent='Перевіряємо…';form.setAttribute('aria-busy','true');status('');
     try{
       await checkDelivery();

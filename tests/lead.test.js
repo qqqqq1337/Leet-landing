@@ -18,7 +18,7 @@ test('Reject malformed requests and cross-site submissions before contacting Tel
   assert.equal((await handle(request(lead,{'content-type':'text/plain'}))).status,415);
   assert.equal((await handle(request('{'))).status,400);
   assert.equal((await handle(request('a'.repeat(4097)))).status,413);
-  for (const patch of [{website:'spam'},{intent:'spam'},{name:'   '},{niche:'a\nb'},{telegram:'bad handle'},{link:'https://example.org/'}]) {
+  for (const patch of [{website:'spam'},{intent:'spam'},{name:'   '},{niche:'a\nb'},{telegram:'bad handle'}]) {
     assert.equal((await handle(request({...lead,...patch}))).status,422);
   }
   assert.equal(calls,0);
@@ -26,6 +26,7 @@ test('Reject malformed requests and cross-site submissions before contacting Tel
 
 test('The server chooses the recipient and only acknowledges confirmed delivery',async()=>{
   assert.equal(normalize(lead).telegram,'@olena_example');
+  assert.deepEqual(normalize({...lead,link:'t.me/old_channel'}),normalize(lead));
   for(const intent of ['consult','audit']) {
     let calls=0;
     const handle=createHandler(env,async (url,options)=>{
@@ -35,10 +36,11 @@ test('The server chooses the recipient and only acknowledges confirmed delivery'
       assert.equal(body.chat_id,'-123');
       assert.match(body.text,intent==='audit'?/Запит на аудит/:/Заявка на консультацію/);
       assert.match(body.text,/@olena_example/);
+      assert.doesNotMatch(body.text,/Канал:|old_channel/);
       return delivered();
     });
     for(let i=0;i<2;i++){
-      const response=await handle(request({...lead,intent,chat_id:'-456'}));
+      const response=await handle(request({...lead,intent,link:'t.me/old_channel',chat_id:'-456'}));
       assert.equal(response.status,200);
       assert.deepEqual(await response.json(),{ok:true});
     }

@@ -55,7 +55,11 @@ nav a:hover,nav a[aria-current] { color:var(--blue) }
 .hero h1 em { color:var(--blue);font-style:normal;white-space:nowrap }
 .hero-copy>p { margin:27px auto 0;max-width:30.5em;font-size:clamp(1.125rem,1.4vw,1.35rem);line-height:1.44;letter-spacing:-.01em;color:#c7cdd5;text-wrap:balance }
 .hero-actions { margin-top:30px;justify-content:center;gap:13px }
-.hero-copy .bonus { font-size:1rem;color:#d6e0ec;line-height:1.5;margin-top:20px;max-width:36em }
+.bonus { font-size:1rem;line-height:1.4;margin:24px auto 0;color:#c7d3e0;text-wrap:balance }
+.bonus strong,.offer strong { font-weight:640;letter-spacing:-.015em;color:#73c9ff;text-wrap:balance }
+.bonus strong { display:block;font-size:clamp(1.25rem,1.52vw,1.5rem);line-height:1.2;margin-bottom:6px }
+.bonus svg { margin-right:.4em;vertical-align:-.21em }
+.bonus svg,.offer svg { flex:none;width:1.22em;height:1.22em;color:var(--blue) }
 .art,.art canvas { position:absolute;inset:0;width:100%;height:100% }
 .art { z-index:-1;background:radial-gradient(ellipse 63% 25% at 50% 100%,#007bff19,transparent 98%);pointer-events:none }
 .art canvas { display:block }
@@ -102,7 +106,8 @@ nav a:hover,nav a[aria-current] { color:var(--blue) }
   .hero-copy>p { font-size:1rem;max-width:24em;margin-top:20px;line-height:1.48 }
   .hero-actions { margin-top:23px }
   .button { font-size:1rem;padding:14px 22px;min-height:52px }
-  .hero-copy .bonus { margin-top:15px;font-size:.9rem;line-height:1.42 }
+  .bonus { margin-top:19px;font-size:.9375rem }
+  .bonus strong { font-size:1.125rem }
   .status { font-size:.75rem;gap:8px;letter-spacing:.025em }
   .status svg { width:18px;height:18px }
   .controls { bottom:12px }
@@ -121,14 +126,15 @@ nav a:hover,nav a[aria-current] { color:var(--blue) }
   .hero-actions .button.primary { width:100%;max-width:350px }
   .hero-actions .button:not(.primary) { min-height:44px;padding:8px 18px;border:none;color:#e1e9f9;font-size:.95rem;text-decoration:underline;text-underline-offset:4px }
   .hero-actions .button:not(.primary):hover { background:transparent;color:white }
-  .hero-copy .bonus { margin-top:7px;font-size:.98rem;max-width:23em }
+  .bonus { margin-top:12px;font-size:clamp(.875rem,3.9vw,1rem) }
+  .bonus strong { font-size:clamp(1rem,4.35vw,1.25rem) }
 }
 @media (max-width:540px) and (max-height:750px) {
   .hero { padding-block:26px 146px;min-height:0 }
   .hero h1 { font-size:11.7vw;margin-top:11px }
   .hero-copy>p { margin-top:16px }
   .hero-actions { margin-top:18px }
-  .hero-copy .bonus { margin-top:1px }
+  .bonus { margin-top:6px }
 }
 @media (max-width:360px) { .brand span { display:none } }
 @media (prefers-reduced-motion:reduce) { * { animation:none!important;transition:none!important } .status span::after { display:none } }
@@ -217,13 +223,14 @@ nav a:hover,nav a[aria-current] { color:var(--blue) }
 .banner h2 { font-size:clamp(2rem,3vw,3.3rem);max-width:none }
 .banner p { margin-top:11px }
 .banner .button { flex-shrink:0 }
-.offer { border-left:2px solid var(--blue);padding-left:19px }
-.copy>.offer { font-size:1.09rem;margin-top:36px }
-.offer b { display:block;color:#71c6ff;margin-bottom:5px;font-weight:590 }
+.offer { display:flex;align-items:flex-start;gap:15px;margin-top:32px;padding:20px 12px 20px 20px;border-left:3px solid var(--blue);background:linear-gradient(90deg,#1598ff1f,transparent) }
+.offer svg { font-size:clamp(1.4rem,2vw,1.9rem) }
+.offer strong { display:block;font-size:clamp(1.4rem,2vw,2rem);line-height:1.12;letter-spacing:-.02em;max-width:15em }
+.offer p { font-size:1.0625rem;line-height:1.46;margin-top:10px;max-width:25em;color:#d2deeb }
 form { display:flex;flex-direction:column;gap:22px }
 form label,.field { display:block;min-width:0;font-size:1rem;font-weight:520;letter-spacing:-.01em }
 form input,form select { display:block;width:100%;min-width:0;background:#040a12;line-height:1.46;min-height:55px;font-size:1.06rem;margin-top:8px;border:1px solid #354659;border-radius:9px;padding:13px 17px;color:white;font-weight:440;transition:border-color .2s }
-form input::placeholder,form select:invalid,form .optional { color:#94a3b5 }
+form input::placeholder,form select:invalid { color:#94a3b5 }
 form select { appearance:none;cursor:pointer;padding-right:40px }
 form select option { color:white }
 form :is(input,select):focus { outline:2px solid #178ed5;outline-offset:2px }
@@ -272,7 +279,7 @@ footer .brand { color:var(--ink) }
   .case-grid h4 { font-size:1.19rem }
   .score b { font-size:3.9rem }
   .banner>.frame { flex-direction:column;align-items:flex-start;padding-block:40px }
-  .copy>.offer { margin-top:23px }
+  .offer { margin-top:23px;gap:12px;padding:16px 0 16px 15px }
   form { gap:18px }
   footer { flex-direction:column;align-items:flex-start;gap:6px }
   footer .brand { margin-bottom:13px }
@@ -284,7 +291,8 @@ footer .brand { color:var(--ink) }
   h2,.split h2,.why-tg h2 { font-size:clamp(2rem,8.8vw,2.75rem);line-height:1.065;letter-spacing:-.025em }
   h3,dt { font-size:1.31rem }
   .mono { font-size:.83rem }
-  .copy>p,.copy>.offer { font-size:1rem }
+  .copy>p,.offer p { font-size:1rem }
+  .offer strong { font-size:clamp(1.25rem,6vw,1.4rem) }
   .results+.button,.why-tg .button,.banner .button { width:100% }
   .reasons,.tg-list { grid-template-columns:1fr;gap:20px }
   .reasons dt,.tg-list dt { font-size:1.24rem }

@@ -15,3 +15,16 @@ test('The root page and stylesheet assets work without the review server',async(
     for (const [,src] of css.matchAll(/url\(['"]?([^)'"]+)/g)) await access(new URL(src,path));
   }
 });
+
+test('The hero and the three-field form highlight the same free test',async()=>{
+  const html=await readFile(new URL('../public/index.html',import.meta.url),'utf8');
+  assert.match(html,/<h1 id="offer">Клієнти /);
+  const form=html.match(/<form id="leadForm".*?<\/form>/s)[0];
+  assert.deepEqual([...form.matchAll(/name="([^"]+)"/g)].map(m=>m[1]),['name','telegram','niche']);
+  assert.doesNotMatch(form,/Посилання на канал/);
+  for (const section of ['bonus','offer']) {
+    const block=html.split('class="'+section+'"')[1].split('</div>')[0];
+    assert.match(block,/<strong>.*Безкоштовний тестовий закуп трафіку<\/strong>/);
+    assert.match(block,/лише (?:за )?розміщення реклами/);
+  }
+});
